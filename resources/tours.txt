@@ -1,0 +1,6 @@
+
+Paseo Lago Llanquihue;Lacustre;2799
+Ruta Gastronomica;Gastronomico;3789
+Excursion Volcan Osorno;Aventura;48700
+Tour Cultural Frutillar;Cultural;29500
+Sabores de Puerto Varas;Gastronomico;37400
