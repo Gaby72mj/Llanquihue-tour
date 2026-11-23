@@ -1,0 +1,6 @@
+Camila Rodriguez;38445898-0;Operador
+Matias Ruiz;52942182-9;Operador
+Marcus Rojas;34567890-2;Proveedor
+Alicia Royal;45678901-2;Guia
+Ruth Ruiz;56789012-2;Operador
+Iris Raiz;78272362-5;Guia

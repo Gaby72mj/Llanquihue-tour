@@ -9,7 +9,7 @@ public class Tour {
     public Tour(String nombre, String tipo, int precio) {
         this.nombre = nombre;
         this.tipo = tipo;
-        this.precio = precio;
+        setPrecio(precio);
     }
 
     public String getNombre() {
@@ -33,9 +33,14 @@ public class Tour {
     }
 
     public void setPrecio(int precio) {
-        this.precio = precio;
+        if (precio >= 0) {
+            this.precio = precio;
+        } else {
+            throw new IllegalArgumentException(
+                    "El precio no puede ser negativo"
+            );
+        }
     }
-
     @Override
     public String toString() {
         return "Tour{" +

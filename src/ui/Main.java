@@ -2,6 +2,7 @@ package ui;
 
 import data.GestorDatos;
 import model.Tour;
+import model.Persona;
 import java.util.ArrayList;
 
 public class Main {
@@ -21,6 +22,34 @@ public class Main {
         for (Tour tour : tours)  {
             if (tour.getTipo().equalsIgnoreCase("Gastronomico")) {
                 System.out.println(tour);
+            }
+        }
+
+        System.out.println("\n=== BUSQUEDA POR NOMBRE ===");
+
+        String nombreBuscado = "Paseo Lago Llanquihue";
+
+        for (Tour tour : tours) {
+            if (tour.getNombre().equalsIgnoreCase(nombreBuscado)) {
+                System.out.println("Tour encontrado: " + tour);
+            }
+        }
+
+        ArrayList<Persona> personas = GestorDatos.cargaPersonas();
+
+        System.out.println("\n=== PERSONAS REGISTRADAS ===");
+
+        for (Persona persona : personas) {
+            System.out.println(persona);
+        }
+
+        System.out.println("\n=== BUSQUEDA POR ROL ===");
+
+        String rolBuscado = "Guia";
+
+        for (Persona persona : personas) {
+            if (persona.getRol().equalsIgnoreCase(rolBuscado)) {
+                System.out.println("Persona encontrada: " + persona);
             }
         }
     }
