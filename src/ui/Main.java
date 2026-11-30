@@ -4,6 +4,8 @@ import data.GestorDatos;
 import model.Tour;
 import model.Persona;
 import java.util.ArrayList;
+import data.GestorServicios;
+import model.ServicioTuristico;
 
 public class Main {
 
@@ -51,6 +53,14 @@ public class Main {
             if (persona.getRol().equalsIgnoreCase(rolBuscado)) {
                 System.out.println("Persona encontrada: " + persona);
             }
+        }
+
+        ServicioTuristico[] servicios = GestorServicios.crearServicios();
+
+        System.out.println("\n=== SERVICIOS TURISTICOS ===");
+
+        for (ServicioTuristico servicio : servicios) {
+            System.out.println(servicio.toString());
         }
     }
 }

@@ -4,6 +4,17 @@ El programa te deja leer información de los tours y las personas con archivos d
 también permite filtrar tours según su tipo, buscar tours por nombre y buscar personas según su rol, Además, el sistema incluye
 verificaciones básicas, manejo de errores mediante try-catch y detección de registros duplicados mediante el RUT de las personas.
 
+Semana 6 Herencia simple
+El objetivo de esta semana es implementar una jerarquía de clases con herencia simple para representar los diferentes servicios turísticos de la agencia,reutilizando atributos comunes 
+y sobrescribiendo el metodo toString().
+
+Clases creadas:
+ServicioTuristico: clase principal que contiene el nombre y la duración del servicio.
+RutaGastronomica: hereda de ServicioTuristico y agrega el número de paradas.
+PaseoLacustre: hereda de ServicioTuristico y agrega el tipo de embarcacion.
+ExcursionCultural: hereda de ServicioTuristico y agrega el lugar historico.
+GestorServicios: permite crear dos objetos de prueba de cada subclase.
+
 La estructura del proyecto
 
 LlanquihueTourApp/
@@ -13,9 +24,14 @@ LlanquihueTourApp/
 |---src/
 |     |---data/
 |     |     |---GestorDatos.java
+|     |     |---GestorServicios.java
 |     |---model/
 |     |     |---Persona.java
 |     |     |---Tour.java
+|     |     |---ServicioTuristico.java
+|     |     |---RutaGastronomica.java
+|     |     |---PaseoLacustre.java
+|     |     |---ExcursionCultural.java
 |     |---ui/
 |     |    |---Main.java
 |
@@ -36,3 +52,6 @@ y el programa mostrará:
 - La búsqueda de un tour por su nombre.
 - Todas las personas registradas.
 - Las personas filtradas según su rol.
+- Dos rutas gastronómicas con su número de paradas. 
+- Dos paseos lacustres con su tipo de embarcacion. 
+- Dos excursiones culturales con su lugar historico.
