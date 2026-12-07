@@ -6,6 +6,7 @@ import model.Persona;
 import java.util.ArrayList;
 import data.GestorServicios;
 import model.ServicioTuristico;
+import java.util.List;
 
 public class Main {
 
@@ -55,12 +56,13 @@ public class Main {
             }
         }
 
-        ServicioTuristico[] servicios = GestorServicios.crearServicios();
+        List<ServicioTuristico> servicios = GestorServicios.crearServicios();
 
         System.out.println("\n=== SERVICIOS TURISTICOS ===");
 
         for (ServicioTuristico servicio : servicios) {
-            System.out.println(servicio.toString());
+            servicio.mostrarInformacion();
+            System.out.println("--------------------");
         }
     }
 }

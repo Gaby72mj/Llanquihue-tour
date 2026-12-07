@@ -5,9 +5,12 @@ import model.PaseoLacustre;
 import model.ExcursionCultural;
 import model.ServicioTuristico;
 
+import java.util.List;
+import java.util.ArrayList;
+
 public class GestorServicios {
 
-    public static ServicioTuristico[] crearServicios() {
+    public static List<ServicioTuristico> crearServicios() {
 
         RutaGastronomica ruta1 = new RutaGastronomica("Sabores del Sur", 4, 5);
         RutaGastronomica ruta2 = new RutaGastronomica("Ruta Chilota", 6, 7);
@@ -18,11 +21,16 @@ public class GestorServicios {
         ExcursionCultural excursion1 = new ExcursionCultural("Historia de Frutillar", 3, "Museo Colonial Aleman");
         ExcursionCultural excursion2 = new ExcursionCultural("Patrimonio de Chiloe", 5, "Iglesias de Chiloe");
 
-        return new ServicioTuristico[] {
-                ruta1, ruta2,
-                paseo1, paseo2,
-                excursion1, excursion2
-        };
+        List<ServicioTuristico> servicios = new ArrayList<>();
+        servicios.add(ruta1);
+        servicios.add(ruta2);
+        servicios.add(paseo1);
+        servicios.add(paseo2);
+        servicios.add(excursion1);
+        servicios.add(excursion2);
+
+        return servicios;
     }
 
 }
+

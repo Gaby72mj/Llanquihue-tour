@@ -26,6 +26,11 @@ public class ServicioTuristico {
         this.duracionHoras = duracionHoras;
     }
 
+    public void mostrarInformacion() {
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Duracion: " + duracionHoras + " horas");
+    }
+
     @Override
     public String toString() {
         return "Nombre: " + nombre +

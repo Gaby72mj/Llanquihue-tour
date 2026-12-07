@@ -22,5 +22,11 @@ public class RutaGastronomica extends ServicioTuristico {
         return super.toString() +
                 ", Numero de paradas: " + numeroDeParadas;
     }
+
+    @Override
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
+        System.out.println("Numero de paradas: " + numeroDeParadas);
+    }
 }
 
