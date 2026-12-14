@@ -64,5 +64,10 @@ public class Main {
             servicio.mostrarInformacion();
             System.out.println("--------------------");
         }
+
+        System.out.println("\n=== GESTION DE ENTIDADES ===");
+
+        MenuEntidades menu = new MenuEntidades();
+        menu.iniciar();
     }
 }

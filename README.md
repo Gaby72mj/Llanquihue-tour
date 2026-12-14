@@ -4,12 +4,15 @@ El programa te deja leer información de los tours y las personas con archivos d
 también permite filtrar tours según su tipo, buscar tours por nombre y buscar personas según su rol, Además, el sistema incluye
 verificaciones básicas, manejo de errores mediante try-catch y detección de registros duplicados mediante el RUT de las personas.
 
-Semana 7 Polimorfismo y colecciones genericas
-El objetivo de esta semana es aplicar polimorfismo utilizando la jerarquia de clases desarrollada en la semana pasada,
-Se agrego el metodo mostrarInformacion() en la clase ServicioTuristico y se sobrescribio en las tres subclases utilizando @Override,
-tambien se modifico la clase GestorServicios para almacenar los seis servicios turisticos en una coleccion List<ServicioTuristico> utilizando ArrayList.
-Desde la clase Main se recorre la coleccion mediante un bucle for-each y se llama al metodo mostrarInformacion(), mostrando
-la informacion correspondiente a cada tipo de servicio.
+Semana 8 Integrando interfaces, polimorfismo y estructuras dinámicas
+El objetivo de esta semana es ampliar el sistema utilizando interfaces,herencia, 
+polimorfismo y colecciones dinámicas.Se creo el interfaz Registrable, que declara el metodo mostrarResumen(), y se 
+implementó en las clases GuiaTuristico,Vehiculo y ColaboradorExterno.Las clases GuiaTuristico y ColaboradorExterno
+tambien heredan de la clase Persona, reutilizando sus atributos y métodos,Se creo la clase GestorEntidades
+para almacenar los distintos objetos en una colección ArrayList<Registrable>, recorrer los registros mediante
+un bucle for-each e identificar los tipos de objetos utilizando instanceof, ademas, se creo una interfaz gráfica
+utilizando JOptionPane para registrar y visualizar las distintas entidades de la agencia.
+
 
 La estructura del proyecto
 
@@ -21,6 +24,7 @@ LlanquihueTourApp/
 |     |---data/
 |     |     |---GestorDatos.java
 |     |     |---GestorServicios.java
+|     |     |---GestorEntidades.java
 |     |---model/
 |     |     |---Persona.java
 |     |     |---Tour.java
@@ -28,28 +32,44 @@ LlanquihueTourApp/
 |     |     |---RutaGastronomica.java
 |     |     |---PaseoLacustre.java
 |     |     |---ExcursionCultural.java
+|     |     |---Registrable.java
+|     |     |---GuiaTuristico.java
+|     |     |---Vehiculo.java
+|     |     |---ColaboradorExterno.java
 |     |---ui/
 |     |    |---Main.java
+|     |    |---MenuEntidades.java
 |
 |_____ README.md
 
 
+Clases e interfaces utilizadas:
 
-Instruciones
-Para compilar y ejecutar el proyecto se necesita Java JDK 21 e IntelliJ IDEA.
-Primero hay que abrir el proyecto LlanquihueTourApp en IntelliJ IDEA,
-verificar que los archivos tours.txt y personas.txt esten dentro de la carpeta de recursos y configurar el JDK 21.
-Despues compilar el proyecto utilizando la opcion Build > Build Project,
-abrir la clase Main.java que se encuentra en el paquete ui y ejecutar el metodo main() usando la opcion Run.
-ademas,el sistema permite detectar RUT duplicados,validar campos vacios y manejar errores al leer los archivos.
+- Registrable: interfaz que declara el método mostrarResumen().
+- GuiaTuristico: hereda de Persona e implementa Registrable.
+- Vehiculo: implementa Registrable y almacena la patente, el tipo y la capacidad.
+- ColaboradorExterno: hereda de Persona e implementa Registrable.
+- GestorEntidades: administra la colección de objetos y utiliza instanceof.
+- MenuEntidades: permite registrar y visualizar las entidades mediante JOptionPane.
 
-y el programa mostrará:
+Después se abrira una interfaz grafica que permite:
 
-- Todos los tours disponibles.
-- Los tours de tipo gastronómico.
-- La búsqueda de un tour por su nombre.
-- Todas las personas registradas.
-- Las personas filtradas según su rol.
-- Dos rutas gastronómicas con su número de paradas. 
-- Dos paseos lacustres con su tipo de embarcacion. 
-- Dos excursiones culturales con su lugar historico.
+- Registrar guias turísticos.
+- Registrar vehículos.
+- Registrar colaboradores externos.
+- Mostrar todas las entidades registradas.
+- Validar campos vacíos.
+- Validar la capacidad de los vehículos.
+- Salir del programa.
+Los nuevos registros se almacenan temporalmente en memoria durante la ejecución del programa.
+
+Instrucciones : Para compilar y ejecutar el proyecto se necesita Java JDK 21 e IntelliJ IDEA.
+El programa mostrará los tours, personas y servicios turísticos por consola. Después se abrirá el menú gráfico para registrar y visualizar las entidades de la agencia.
+
+1. Abrir el proyecto LlanquihueTourApp en IntelliJ IDEA.
+2. Verificar que los archivos tours.txt y personas.txt estén dentro de la carpeta resources.
+3. Configurar el JDK 21.
+4. Compilar el proyecto utilizando la opción Build > Build Project.
+5. Abrir la clase Main.java dentro del paquete ui.
+6. Ejecutar el metodo main() utilizando la opción Run.
+
